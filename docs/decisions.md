@@ -4,6 +4,27 @@ Durable project decisions that should survive across branches and sessions.
 Use this file for choices that future agents and contributors should not need to
 re-derive from old PRs or chat logs.
 
+## 2026-11-29 - Engine default package described as an unsourced placeholder
+
+The engine default package (`R_jc` 0.04 + `R_tim` 0.02 K/W = 60 mK/W) has no
+source and is 1.5 to 6 times the die-area estimate for H100 and 3 to 12 times for
+the Blackwell GPU. The owner decided:
+
+1. Describe it as "the engine default package (60 mK/W), an unsourced
+   placeholder", never as "conservative" or a "generic conservative case".
+2. Do not show it as a chip result in the hero figure
+   (`docs/img/chip_reference_case.png`). The junction-temperature panel shows only
+   the die-area estimate; results computed with the placeholder are presented
+   later, as a plate-to-plate comparison whose absolute junction temperatures are
+   not a prediction for any chip.
+3. Report the Blackwell GPU result as marginal (lidded high end 1.68 °C under a
+   75 °C target that could not be traced to a source, with an order-of-magnitude
+   die footprint), not as a pass.
+
+This supersedes "keep the generic 60 mK/W as a labelled conservative case" in the
+2026-11-18 entry. The schema defaults themselves are unchanged; changing them is a
+separate, later decision.
+
 ## 2026-11-18 — Package resistance shown as a die-area band, in the examples only
 
 After the package resistance review (`docs/research/package-resistance-review.md`),

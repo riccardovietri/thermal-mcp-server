@@ -7,8 +7,11 @@ package-resistance band (brief `docs/briefs/p4b-package-band.md`), is implemente
 for H100 and the Blackwell GPU with a package estimated from die area, chip labels and sources
 corrected, examples only. Area-specific package fields in the schema are a deferred option
 (review section 3.3). P3 is deferred by the owner until after the demo.
-Next: (1) checker re-runs the P4b band against the brief; (2) Riccardo reviews and merges pull
-request 59; (3) P5 or Milestone 2.
+2026-11-29 follow-up on the same pull request: the engine default package (60 mK/W) is now
+described as an unsourced placeholder and is out of the hero figure, the die-area estimate is the
+headline, and the Blackwell GPU is reported as marginal (`docs/decisions.md`, 2026-11-29).
+Next: (1) Riccardo reviews and merges pull request 59; (2) decide separately whether to change
+the schema package defaults; (3) P5 or Milestone 2.
 
 ## Open questions for Riccardo
 - P3: cited source for glycol properties (when P3 resumes).

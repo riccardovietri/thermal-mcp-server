@@ -30,8 +30,9 @@ Sources and access notes are listed in
   GPU 15.6 cm², an order-of-magnitude footprint from a published test-vehicle
   paper, not a measured die area) and published interface data. No vendor
   publishes junction-to-case resistance for these parts; the band is low
-  confidence on values. MI300X and Gaudi 3 stay on the generic package because
-  their die area is not published.
+  confidence on values. MI300X and Gaudi 3 have no estimate because their die
+  area is not published. The engine default package (`R_jc` 0.04 + `R_tim`
+  0.02 K/W = 60 mK/W) is an unsourced placeholder, not a value for any chip.
 
 ## Reference Flow
 
