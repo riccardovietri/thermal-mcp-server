@@ -11,7 +11,8 @@ configurations are evaluated:
 It also searches the minimum flow that meets each chip's limit (margin 0, search
 0.2 to 30 LPM) on both plates.
 
-The default package (R_jc + R_tim = 60 mK/W) is a generic conservative case.
+The package in A, B and C is the engine default package (R_jc + R_tim = 60 mK/W),
+an unsourced placeholder: it is not a vendor value and not an estimate for any chip.
 For the chips whose die area is known (H100, and the Blackwell GPU with an
 order-of-magnitude footprint), configuration C is also evaluated with a package
 band estimated from die area and published interface data
@@ -97,7 +98,7 @@ DIE_AREA_NOTE = {
     H100_SXM.name: "GH100 die area, NVIDIA",
     B200_NVL72.name: "order-of-magnitude footprint from a published test-vehicle paper, not a measured die area",
 }
-# Chips left on the generic package because no die area was found.
+# Chips left on the engine default package because no die area was found.
 GENERIC_ONLY_NOTE = "die area not published"
 
 BUILDS = (("bare die", "low"), ("bare die", "high"), ("lidded", "low"), ("lidded", "high"))
@@ -144,7 +145,8 @@ def reference_case() -> dict[str, Any]:
 
     ``package_band``: configuration C for each chip in ``DIE_AREA_M2``, one dict
     per build (bare die and lidded, low and high, from ``package_resistances``)
-    plus the generic 60 mK/W case, with R_jc, R_tim (K/W), junction temperature
+    plus the engine default package (60 mK/W, an unsourced placeholder; build
+    ``"generic"``), with R_jc, R_tim (K/W), junction temperature
     and margin.
     """
     points: list[dict[str, Any]] = []
@@ -250,7 +252,7 @@ def main() -> None:
     rule = "-" * 109
     print("Reference case: water, 35 °C inlet, R_jc 0.04 K/W, R_tim 0.02 K/W, properties fixed at 25 °C")
     print("  A: default plate, 8 LPM | B: default plate, 1.5 LPM/kW | C: reference straight-fin plate, 1.5 LPM/kW")
-    print("  Package in A, B, C: generic 60 mK/W (R_jc + R_tim), a conservative case, not a vendor value")
+    print("  Package in A, B, C: engine default package (60 mK/W), an unsourced placeholder, not a vendor value")
     print(rule)
     print(f"  {'Chip':<27} {'Cfg':>3} {'Flow (LPM)':>10} {'Tj (°C)':>8} {'Margin (°C)':>11} {'ΔP (kPa)':>9} {'Pump (W)':>9} {'Re':>6}  {'Regime':<12}")
     print(rule)
@@ -294,18 +296,19 @@ def print_package_band(band: list[dict[str, Any]], rule: str) -> None:
     print("  Estimated from die area and published interface data; low confidence on values.")
     print("  1D conduction over the die area, uniform power, no hotspot factor. No vendor publishes")
     print("  junction-to-case resistance for these parts, and whether they are lidded is not known.")
-    print("  Die and lid thickness are assumptions. Generic = the 60 mK/W conservative case above.")
+    print("  Die and lid thickness are assumptions. Engine default = engine default package (60 mK/W),")
+    print("  an unsourced placeholder, as in A, B, C above.")
     for chip, note in DIE_AREA_NOTE.items():
         print(f"  {chip}: die area {DIE_AREA_M2[chip] / CM2:.2f} cm² ({note})")
     shown = set(DIE_AREA_M2)
     for chip in ALL_CHIPS:
         if chip.name not in shown:
-            print(f"  {chip.name}: generic package only ({GENERIC_ONLY_NOTE})")
+            print(f"  {chip.name}: engine default package only ({GENERIC_ONLY_NOTE})")
     print(rule)
     print(f"  {'Chip':<27} {'Build':<16} {'R_jc (mK/W)':>11} {'R_tim (mK/W)':>12} {'Sum (mK/W)':>10} {'Tj (°C)':>8} {'Margin (°C)':>11}")
     print(rule)
     for b in band:
-        build = "generic 60 mK/W" if b["end"] is None else f"{b['build']}, {b['end']}"
+        build = "engine default" if b["end"] is None else f"{b['build']}, {b['end']}"
         r_jc, r_tim = b["r_jc_k_per_w"] * 1000.0, b["r_tim_k_per_w"] * 1000.0
         print(f"  {b['chip']:<27} {build:<16} {r_jc:>11.3f} {r_tim:>12.3f} {r_jc + r_tim:>10.3f} {b['tj_c']:>8.2f} {b['margin_c']:>11.2f}")
     print(rule)

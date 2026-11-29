@@ -229,6 +229,6 @@ def test_reference_case_prints_package_band():
     assert "Package band, configuration C" in output
     assert "no hotspot factor" in output
     assert "not a measured die area" in output
-    assert "MI300X: generic package only (die area not published)" in output
+    assert "MI300X: engine default package only (die area not published)" in output
     assert "72.24" in output
     assert "73.32" in output
