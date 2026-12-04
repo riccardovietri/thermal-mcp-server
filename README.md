@@ -9,6 +9,11 @@ over MCP. Give it a heat load, a coolant, a flow rate and a plate geometry, and 
 drop and pump power, with the resistance stack and the assumptions behind them. Python does the arithmetic; no LLM
 predicts a temperature.
 
+It is for thermal engineers and infrastructure teams who want a first-pass answer on flow, junction temperature and
+pressure drop before CFD or a test. It does not model manifolds, flow maldistribution, hotspots, transients or two-phase
+flow, and it is not validated against proprietary test data or a measured plate. The
+[claim and evidence matrix](docs/assumptions.md#claim-and-evidence-matrix) lists what each claim rests on.
+
 **[Read the results: public chips at 1.5 LPM/kW](docs/fidelity-results.md)**
 
 ![Junction temperature with an estimated package, pressure drop on three plate cases, and the H100 plate and package resistances](docs/img/chip_reference_case.png)
@@ -117,6 +122,9 @@ pip install thermal-mcp-server
 
 If the client does not inherit your shell `PATH`, give the absolute path to the Python where the package is installed.
 
+PyPI has 0.3.0, which predates the laminar correction and the straight-fin model. It gives 70.9 °C and 16.8 kPa for the
+default case, against 70.9 °C and 16.6 kPa on `main`. Install from source to reproduce the numbers on this page.
+
 <img width="1768" height="1750" alt="MCP client answering a liquid-cooling question by calling thermal-mcp-server tools" src="https://github.com/user-attachments/assets/7e3fb436-38d2-477b-a4dd-e5a2a740d463" />
 
 | Tool | What it does |
@@ -135,8 +143,10 @@ with no network or API key, and prints the request and response payloads a model
 It is a 1D steady-state model. There are no manifold or header losses, no flow maldistribution, no 2D spreading, no
 transients, no boiling, and coolant properties do not change with temperature. Racks are identical GPUs only. The laminar
 correlations assume fully developed flow. It has been checked against hand calculations and, for the straight-fin
-plate, against the 1D screen in the thermal design loop study. It has not been compared with a measured plate, and it
-does not replace CFD or a vendor's thermal design.
+plate, against the 1D screen in the thermal design loop study. It has not been compared with a measured plate, it is not
+validated against proprietary test data, and it does not replace CFD or a vendor's thermal design. The
+[claim and evidence matrix](docs/assumptions.md#claim-and-evidence-matrix) separates equation checks from hardware
+validation.
 
 The chip powers come from vendor documents where I could find them. None of the junction limits is vendor-published for
 that part; [`docs/public_specs.md`](docs/public_specs.md) lists what each one is based on.
