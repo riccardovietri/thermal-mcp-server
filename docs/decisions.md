@@ -4,6 +4,52 @@ Durable project decisions that should survive across branches and sessions.
 Use this file for choices that future agents and contributors should not need to
 re-derive from old PRs or chat logs.
 
+## 2026-11-29 - Engine default package described as an unsourced placeholder
+
+The engine default package (`R_jc` 0.04 + `R_tim` 0.02 K/W = 60 mK/W) has no
+source and is 1.5 to 6 times the die-area estimate for H100 and 3 to 12 times for
+the Blackwell GPU. The owner decided:
+
+1. Describe it as "the engine default package (60 mK/W), an unsourced
+   placeholder", never as "conservative" or a "generic conservative case".
+2. Do not show it as a chip result in the hero figure
+   (`docs/img/chip_reference_case.png`). The junction-temperature panel shows only
+   the die-area estimate; results computed with the placeholder are presented
+   later, as a plate-to-plate comparison whose absolute junction temperatures are
+   not a prediction for any chip.
+3. Report the Blackwell GPU result as marginal (lidded high end 1.68 °C under a
+   75 °C target that could not be traced to a source, with an order-of-magnitude
+   die footprint), not as a pass.
+
+This supersedes "keep the generic 60 mK/W as a labelled conservative case" in the
+2026-11-18 entry. The schema defaults themselves are unchanged; changing them is a
+separate, later decision.
+
+## 2026-11-18 — Package resistance shown as a die-area band, in the examples only
+
+After the package resistance review (`docs/research/package-resistance-review.md`),
+the owner decided (brief `docs/briefs/p4b-package-band.md`):
+
+1. Show estimated package resistance as a band, not a point, for the chips whose
+   die area is known (H100, and the Blackwell GPU with an order-of-magnitude
+   footprint). Keep the generic 60 mK/W (`R_jc` 0.04 + `R_tim` 0.02 K/W) as a
+   labelled conservative case.
+2. Do it in the examples only. `src/`, the schema, defaults and the `R_jc` /
+   `R_tim` defaults are untouched. Area-specific schema fields (`die_area_m2` and
+   area-specific `R_jc` / `R_tim`) remain a deferred option, described in the review.
+3. MI300X and Gaudi 3 stay on the generic values, labelled "die area not published".
+4. Relabel chip sources; keep every limit and TDP value. The 1200 W row becomes
+   "Blackwell GPU (GB200 NVL72)", cited to the NVIDIA Blackwell datasheet; 75 °C
+   is a design target whose source could not be traced; H100 83 °C is a
+   conservative design value, not vendor-published for SXM.
+5. Flag the Gaudi 3 liquid-cooled power conflict (Hot Chips 2024: 1200 W; Intel's
+   2025 technical paper: 900 W).
+
+Rationale:
+
+- The package term dominates the reference case, no vendor publishes it, and a
+  single invented value would hide that; a band with its basis is auditable.
+
 ## 2026-11-15 — Model fidelity track runs between Milestone 1 and Milestone 2
 
 The owner accepted the recommendations for decisions D1 to D7 in
