@@ -10,8 +10,9 @@ corrected, examples only. Area-specific package fields in the schema are a defer
 2026-11-29 follow-up on the same pull request: the engine default package (60 mK/W) is now
 described as an unsourced placeholder and is out of the hero figure, the die-area estimate is the
 headline, and the Blackwell GPU is reported as marginal (`docs/decisions.md`, 2026-11-29).
-Next: (1) Riccardo reviews and merges pull request 59; (2) decide separately whether to change
-the schema package defaults; (3) P5 or Milestone 2.
+Pull request 59 merged 2026-12-04. PyPI still has 0.3.0, which predates P1 and P2 (issue 43).
+Next: (1) release a new version; (2) decide separately whether to change the schema package
+defaults; (3) P5 or Milestone 2.
 
 ## Open questions for Riccardo
 - P3: cited source for glycol properties (when P3 resumes).
