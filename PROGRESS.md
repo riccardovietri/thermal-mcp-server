@@ -10,11 +10,10 @@ corrected, examples only. Area-specific package fields in the schema are a defer
 2026-11-29 follow-up on the same pull request: the engine default package (60 mK/W) is now
 described as an unsourced placeholder and is out of the hero figure, the die-area estimate is the
 headline, and the Blackwell GPU is reported as marginal (`docs/decisions.md`, 2026-11-29).
-Pull request 59 merged 2026-12-04. Version 0.4.0 is prepared on `release/0.4.0` (issue 43): version
-bump and `CHANGELOG.md`. Publishing needs the owner to push tag `v0.4.0` from `main` after the merge;
-`publish.yml` uploads to PyPI on the tag.
-Next: (1) tag and publish 0.4.0; (2) decide separately whether to change the schema package
-defaults; (3) P5 or Milestone 2.
+Pull request 59 merged 2026-12-04. Version 0.4.0 was released 2026-12-05 (pull request 61, tag
+`v0.4.0`, on PyPI). GitHub Pages serves `docs/` from `main`, so the case study is at
+https://riccardovietri.github.io/thermal-mcp-server/.
+Next: (1) decide whether to change the schema package defaults; (2) P5 or Milestone 2.
 
 ## Open questions for Riccardo
 - P3: cited source for glycol properties (when P3 resumes).
