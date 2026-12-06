@@ -122,8 +122,8 @@ pip install thermal-mcp-server
 
 If the client does not inherit your shell `PATH`, give the absolute path to the Python where the package is installed.
 
-PyPI has 0.3.0, which predates the laminar correction and the straight-fin model. It gives 70.9 °C and 16.8 kPa for the
-default case, against 70.9 °C and 16.6 kPa on `main`. Install from source to reproduce the numbers on this page.
+Version 0.4.0 matches the numbers on this page. Version 0.3.0 predates the laminar correction and the straight-fin model
+and gives 16.8 kPa for the default case, not 16.6. Changes are in the [changelog](CHANGELOG.md).
 
 <img width="1768" height="1750" alt="MCP client answering a liquid-cooling question by calling thermal-mcp-server tools" src="https://github.com/user-attachments/assets/7e3fb436-38d2-477b-a4dd-e5a2a740d463" />
 

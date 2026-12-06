@@ -63,7 +63,7 @@ def _package_version() -> str:
     try:
         return importlib.metadata.version("thermal-mcp-server")
     except importlib.metadata.PackageNotFoundError:
-        return "0.3.0"
+        return "0.4.0"
 
 
 def _resolve_geometry(geometry: Geometry | None) -> Geometry:
