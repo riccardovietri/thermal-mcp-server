@@ -53,7 +53,7 @@ only get from a test-vehicle paper and a 75 °C target I could not trace to a so
 MI300X and Gaudi 3 have no estimate because their die areas are not published.
 
 The sources and the reasoning are in the [package resistance review](docs/research/package-resistance-review.md), and
-the full tables are in the [results](docs/fidelity-results.md). There is also a [case study page](docs/index.html).
+the full tables are in the [results](docs/fidelity-results.md). There is also a [case study page](https://riccardovietri.github.io/thermal-mcp-server/).
 
 ## How the model works
 
