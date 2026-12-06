@@ -10,8 +10,10 @@ corrected, examples only. Area-specific package fields in the schema are a defer
 2026-11-29 follow-up on the same pull request: the engine default package (60 mK/W) is now
 described as an unsourced placeholder and is out of the hero figure, the die-area estimate is the
 headline, and the Blackwell GPU is reported as marginal (`docs/decisions.md`, 2026-11-29).
-Pull request 59 merged 2026-12-04. PyPI still has 0.3.0, which predates P1 and P2 (issue 43).
-Next: (1) release a new version; (2) decide separately whether to change the schema package
+Pull request 59 merged 2026-12-04. Version 0.4.0 is prepared on `release/0.4.0` (issue 43): version
+bump and `CHANGELOG.md`. Publishing needs the owner to push tag `v0.4.0` from `main` after the merge;
+`publish.yml` uploads to PyPI on the tag.
+Next: (1) tag and publish 0.4.0; (2) decide separately whether to change the schema package
 defaults; (3) P5 or Milestone 2.
 
 ## Open questions for Riccardo
