@@ -5,71 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cold Plate Fidelity Study</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
-/* Layout: one reading column, figures break out wider, key numbers in a ruled strip. */
+/* Layout: one article column. Prose is held to 680px; figures and tables run wider. */
 :root {
-  --bg: #f7f8fa; --surface: #ffffff; --fg: #16202b; --muted: #55636f; --rule: #d5dbe1;
-  --accent: #0b6fa4; --warn: #b4530a; --plot: #ffffff;
-  --display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
-  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --bg: #ffffff; --fg: #1b1f24; --muted: #5d6670; --rule: #e3e6ea; --link: #1a4fc4; --plate: #ffffff;
+  --surface: #f5f6f7; --warn: #a8500c;
+  --head: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --body: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #10161c; --surface: #18212a; --fg: #e6ecf1; --muted: #9aa8b4; --rule: #2c3944;
-    --accent: #5db7e6; --warn: #f0a35e; --plot: #f4f6f8; color-scheme: dark;
+    --bg: #14171b; --fg: #e7e9ec; --muted: #9ea7b1; --rule: #2b3138; --link: #8fb1ff; --plate: #f5f6f7;
+    --surface: #1b2026; --warn: #f0a35e; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #10161c; --surface: #18212a; --fg: #e6ecf1; --muted: #9aa8b4; --rule: #2c3944;
-  --accent: #5db7e6; --warn: #f0a35e; --plot: #f4f6f8; color-scheme: dark;
+  --bg: #14171b; --fg: #e7e9ec; --muted: #9ea7b1; --rule: #2b3138; --link: #8fb1ff; --plate: #f5f6f7;
+  --surface: #1b2026; --warn: #f0a35e; color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font: 400 17px/1.6 var(--body);
-  padding-block: 40px 72px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.65; }
+main {
+  max-width: 880px; margin: 0 auto; padding-block: 56px 88px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px;
 }
-main { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
-section, header { display: flex; flex-direction: column; gap: 16px; }
-.col { max-width: 68ch; display: flex; flex-direction: column; gap: 14px; }
+section, header { display: flex; flex-direction: column; gap: 22px; }
+.col { max-width: 680px; display: flex; flex-direction: column; gap: 22px; }
 p, ul, h1, h2, h3, figure, pre { margin: 0; }
-h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; letter-spacing: -0.01em; }
-h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.1; }
-h2 { font-size: 1.45rem; line-height: 1.2; padding-top: 20px; border-top: 1px solid var(--rule); }
-.kicker { font: 500 0.78rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.lede { font-size: 1.15rem; color: var(--fg); }
-a { color: var(--accent); text-underline-offset: 2px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.2; text-wrap: balance; max-width: 680px; }
+h1 { font-size: clamp(2.1rem, 5vw, 3rem); letter-spacing: -0.015em; }
+h2 { font-size: 1.6rem; margin-top: 30px; }
+h3 { font-size: 1.2rem; font-weight: 500; margin-top: 10px; }
+.kicker { color: var(--muted); font-size: 0.95rem; }
+.lede { font-size: 1rem; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
-code, pre { font-family: var(--mono); font-size: 0.88em; }
-pre { background: var(--surface); border: 1px solid var(--rule); padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
-.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); border-block: 1px solid var(--rule); }
-.strip div { padding: 16px 16px 16px 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.strip b { font: 500 1.9rem/1.1 var(--mono); font-variant-numeric: tabular-nums; color: var(--accent); }
-.strip span { font-size: 0.92rem; color: var(--muted); }
-figure { display: flex; flex-direction: column; gap: 8px; }
-figure img { display: block; width: 100%; max-width: 100%; height: auto; background: var(--plot); border: 1px solid var(--rule); padding: 8px; }
-figcaption { font-size: 0.9rem; color: var(--muted); max-width: 68ch; }
+code, pre { font-family: var(--mono); font-size: 0.86em; }
+pre { background: var(--surface); border-radius: 4px; padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 24px; border-block: 1px solid var(--rule); margin-top: 8px; }
+.strip div { padding: 18px 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.strip b { font-family: var(--head); font-weight: 600; font-size: 1.7rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.strip span { font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+figure { margin: 6px 0; display: flex; flex-direction: column; gap: 10px; }
+figure img { display: block; width: 100%; max-width: 100%; height: auto; background: var(--plate); border-radius: 4px; }
+figcaption { font-size: 0.9rem; color: var(--muted); max-width: 680px; line-height: 1.5; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 0.93rem; font-variant-numeric: tabular-nums; }
-th, td { text-align: right; padding: 8px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th, td { text-align: right; padding: 10px 14px; border-bottom: 1px solid var(--rule); white-space: nowrap; vertical-align: top; }
 th:first-child, td:first-child { text-align: left; padding-left: 0; }
-th { font: 500 0.76rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+th { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
 td.over { color: var(--warn); }
-.note { border-left: 3px solid var(--warn); padding: 4px 0 4px 14px; color: var(--fg); }
-footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+.note { border-left: 2px solid var(--rule); padding-left: 16px; color: var(--muted); font-size: 0.95rem; }
+footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 22px; margin-top: 26px; }
 </style>
 </head>
 <body>
 <main>
 
 <header>
-  <p class="kicker">thermal-mcp-server · case study · November 2026</p>
   <h1>Does a 1D cold-plate screening model hold up at realistic flow?</h1>
+  <p class="kicker">Riccardo Vietri, November 2026. Code and full results: <a href="https://github.com/riccardovietri/thermal-mcp-server">github.com/riccardovietri/thermal-mcp-server</a></p>
   <div class="col">
     <p class="lede">thermal-mcp-server is a Python screening engine for liquid-cooled GPU cold plates, with a thin MCP interface so an assistant can run it. Its headline result looked fine: 70.9 °C for a 700 W chip. That number depended on 8 LPM through one plate, about 11 LPM per kW. Loops are commonly sized near 1.5 LPM per kW.</p>
     <p>I checked what the model says at that flow, found two errors in the convection model, fixed both with sourced correlations, and reran the public chip cases. The package resistance the engine uses by default, 60 mK/W, turned out to have no source, so I went back to the literature and estimated the package from die area instead. This page is the result, including what is still unvalidated.</p>
