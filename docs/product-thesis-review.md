@@ -38,7 +38,7 @@ Classification indicates present product role: **Core** directly supports the th
 | Hand calculations, behavior/contract tests, CI: can changes preserve intended mathematics and transport? | Verification infrastructure | Established regression protection; **Supporting**. Not experimental validation. |
 | Public chip reference cases: can users explore plausible accelerator scenarios? | Evidence/examples | Power/limit source labels plus geometry/resistance proxies; **Supporting**. “Benchmark” overstates validation if read as measured agreement. |
 | Command-line module entry point: can I run a sizing command? | Interface | Starts MCP; a standalone engineering CLI is **Incomplete** and unnecessary for the first milestone. |
-| Archived cooling-cost example: what is the financial outcome? | Outside product boundary | Already in `_attic/`; **Distracting** to revive here. |
+| Archived cooling-cost example: what is the financial outcome? | Outside product boundary | Already in `docs/dev/attic/`; **Distracting** to revive here. |
 
 Evidence anchors: physics functions at lines 40–331; schemas at lines 14–277; MCP implementations at lines 30 onward; [examples](../examples/); [CI](../.github/workflows/ci.yml). Financial separation is already a durable [decision](decisions.md).
 

@@ -81,7 +81,7 @@ no overlaps, nothing clipped, the limit ticks still visible.
 - `README.md` blurb, `docs/public_specs.md`, `CLAUDE.md` "Chip reference data" list: labels and
   sources to match.
 - `docs/decisions.md`: a dated entry recording the five owner decisions above.
-- `PROGRESS.md` and `docs/work-plan.md`: state updated; record that area-specific schema fields
+- `docs/dev/PROGRESS.md` and `docs/work-plan.md`: state updated; record that area-specific schema fields
   are a deferred option, described in the review.
 
 ## Gates

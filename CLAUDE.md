@@ -152,7 +152,7 @@ The original priority gaps are now merged:
 ## Current next steps
 
 - Milestone 1 is accepted. Work the model fidelity track in `docs/work-plan.md`
-  (state in `PROGRESS.md`, briefs in `docs/briefs/`) before starting constrained
+  (state in `docs/dev/PROGRESS.md`, briefs in `docs/briefs/`) before starting constrained
   hydraulic sizing (Milestone 2).
 - Keep the governing equations and worked case discoverable in `docs/model_overview.md`.
 - Preserve the distinction between equation verification and measured validation.

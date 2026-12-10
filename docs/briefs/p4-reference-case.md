@@ -77,7 +77,7 @@ findings in plain words if the numbers below hold:
 
 Also: `README.md` gets the hero figure and a link to the results page near the top, without
 removing existing content; `docs/public_specs.md` notes the reference flow; `docs/work-plan.md`
-and `PROGRESS.md` are updated (P1 and P2 merged as pull requests 56 and 57, P4 in review, P3
+and `docs/dev/PROGRESS.md` are updated (P1 and P2 merged as pull requests 56 and 57, P4 in review, P3
 deferred by the owner until after the demo).
 
 ## Gates

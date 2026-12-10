@@ -4,31 +4,48 @@
 [![PyPI](https://img.shields.io/pypi/v/thermal-mcp-server)](https://pypi.org/project/thermal-mcp-server/)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/riccardovietri/thermal-mcp-server/blob/main/examples/interactive_sizing.ipynb)
 
-A 1D thermal and hydraulic screening model for liquid-cooled GPU cold plates, callable from Python or from an AI assistant
-over MCP. Give it a heat load, a coolant, a flow rate and a plate geometry, and it returns junction temperature, pressure
-drop and pump power, with the resistance stack and the assumptions behind them. Python does the arithmetic; no LLM
-predicts a temperature.
+A 1D thermal and hydraulic screening model for liquid-cooled GPU cold plates, callable from Python or from an AI
+assistant over MCP.
+
+![Junction temperature with an estimated package, pressure drop on three plate cases, and the H100 plate and package resistances](docs/img/chip_reference_case.png)
+
+| H100, 700 W | Blackwell GPU, 1200 W | Straight-fin plate | Operating point |
+|:---:|:---:|:---:|:---:|
+| **52 to 72 °C** | **55 to 73 °C** | **0.71 kPa** | **1.5 LPM per kW** |
+| 83 °C design limit | 75 °C design target, marginal | pressure drop at H100 flow | water, 35 °C inlet |
+
+Limits: the package resistance is my estimate from die area and published interface data, and I have not compared the
+model with a measured plate yet. This is a first pass.
+
+**[Results](docs/fidelity-results.md)** · **[Case study page](https://riccardovietri.github.io/thermal-mcp-server/)** ·
+[Package resistance review](docs/research/package-resistance-review.md) ·
+[Claim and evidence matrix](docs/assumptions.md#claim-and-evidence-matrix)
+
+## What it is
+
+Give it a heat load, a coolant, a flow rate and a plate geometry, and it returns junction temperature, pressure drop and
+pump power, with the resistance stack and the assumptions behind them. Python does the arithmetic; no LLM predicts a
+temperature.
 
 It is for thermal engineers and infrastructure teams who want a first-pass answer on flow, junction temperature and
 pressure drop before CFD or a test. It does not model manifolds, flow maldistribution, hotspots, transients or two-phase
 flow, and it is not validated against proprietary test data or a measured plate. The
 [claim and evidence matrix](docs/assumptions.md#claim-and-evidence-matrix) lists what each claim rests on.
 
-**[Read the results: public chips at 1.5 LPM/kW](docs/fidelity-results.md)**
+## The reference case
 
-![Junction temperature with an estimated package, pressure drop on three plate cases, and the H100 plate and package resistances](docs/img/chip_reference_case.png)
+The figure above, read panel by panel. Top left: junction temperature on a straight-fin plate at 1.5 LPM/kW, with the
+package estimated from die area (bar from bare die, low end, to lidded, high end; tick is the chip limit). Top right:
+pressure drop for the three plate cases. Bottom: H100 plate and package resistances.
 
-*Top left: junction temperature on a straight-fin plate at 1.5 LPM/kW, with the package estimated from die area (bar from
-bare die, low end, to lidded, high end; tick is the chip limit). Top right: pressure drop for the three plate cases.
-Bottom: H100 plate and package resistances.*
-
-| | |
-|---|---|
-| **Operating point** | Water at 35 °C inlet, 1.5 LPM per kW of chip power |
-| **Plates** | Default plate (40 square channels, 1 mm) and a straight-fin plate (76 channels, 0.39 mm wide, 3.75 mm tall) taken from my [thermal design loop](https://github.com/riccardovietri/thermal-design-loop) study |
-| **H100, 700 W** | 52 to 72 °C on the straight-fin plate at 0.71 kPa, against an 83 °C design limit |
-| **Blackwell GPU, 1200 W** | 55 to 73 °C against a 75 °C design target. Marginal: 1.7 °C to spare at the high end |
-| **Main limitation** | The package resistance is my estimate from die area and published interface data. No vendor publishes junction-to-case resistance for these parts. No hotspots, coolant properties fixed at 25 °C, and no comparison with a measured plate yet |
+- **Operating point.** Water at 35 °C inlet, 1.5 LPM per kW of chip power.
+- **Plates.** Default plate (40 square channels, 1 mm) and a straight-fin plate (76 channels, 0.39 mm wide, 3.75 mm
+  tall) taken from my [thermal design loop](https://github.com/riccardovietri/thermal-design-loop) study.
+- **H100, 700 W.** 52 to 72 °C on the straight-fin plate at 0.71 kPa, against an 83 °C design limit.
+- **Blackwell GPU, 1200 W.** 55 to 73 °C against a 75 °C design target. Marginal: 1.7 °C to spare at the high end.
+- **Main limitation.** The package resistance is my estimate from die area and published interface data. No vendor
+  publishes junction-to-case resistance for these parts. No hotspots, coolant properties fixed at 25 °C, and no
+  comparison with a measured plate yet.
 
 To reproduce the numbers and the figure:
 

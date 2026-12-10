@@ -65,13 +65,13 @@ testpaths = ["tests"]
 [tool.ruff]
 target-version = "py310"
 line-length = 160
-extend-exclude = ["_attic", "examples/interactive_sizing.ipynb"]
+extend-exclude = ["docs/dev/attic", "examples/interactive_sizing.ipynb"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
 
 # Typing baseline: the package type-checks clean. Scoped to src/ — examples
-# and the _attic/ scratch code are intentionally excluded from the gate.
+# and the docs/dev/attic/ scratch code are intentionally excluded from the gate.
 [tool.mypy]
 python_version = "3.10"
 files = ["src"]

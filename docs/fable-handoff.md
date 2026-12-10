@@ -47,7 +47,7 @@ These are the candidates for the first work here. None has been changed yet.
 Paste something like this as the first message, with the model set up as orchestrator:
 
 > Read `AGENTS.md`, `CLAUDE.md`, `docs/decisions.md`, `docs/assumptions.md`, `docs/physics.md` and `docs/fable-handoff.md`.
-> Then propose a `PROGRESS.md` and a `docs/work-plan.md` for the three pieces of work in the handoff, with a gate for each.
+> Then propose a `docs/dev/PROGRESS.md` and a `docs/work-plan.md` for the three pieces of work in the handoff, with a gate for each.
 > Interview me only on physics-judgment calls. Work on branches, one pull request per piece, and do not merge without CI passing.
 > Delegate implementation to a cheaper model with a written brief and review its pull request yourself.
 
