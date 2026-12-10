@@ -3,9 +3,9 @@
 Status: **accepted 2026-11-15**. Riccardo accepted the recommendation for each of D1 to D7 in the
 "Owner decisions" table; the durable record is in `docs/decisions.md`. Briefs live in `docs/briefs/`.
 
-Progress (2026-11-18): P1 merged (pull request 56), P2 merged (pull request 57), P4 merged (pull
-request 58), P4b (package band) in review on `docs/case-study-page` (pull request 59), P3 deferred by
-the owner until after the demo, P5 not started. Area-specific package fields in the schema are a
+Progress (2026-12-05): P1 merged (pull request 56), P2 merged (pull request 57), P4 merged (pull
+request 58), P4b (package band) merged 2026-12-04 (pull request 59) and shipped in version 0.4.0, P3
+deferred by the owner until after the demo, P5 not started. Area-specific package fields in the schema are a
 deferred option (described in `docs/research/package-resistance-review.md` section 3.3).
 
 Sources: `docs/fable-handoff.md` (findings from `thermal-design-loop`), `docs/product-thesis-review.md`
@@ -23,7 +23,7 @@ Order: Milestone 1 (merged, PR 54) → **this track** → Milestone 2 → Milest
 
 ## Evidence so far
 
-Scratch calculations on 2026-11-15, independently re-derived the same day (see `PROGRESS.md`).
+Scratch calculations on 2026-11-15, independently re-derived the same day (see `docs/dev/PROGRESS.md`).
 They motivate the plan; none is a repo result yet.
 
 | Observation | Numbers |
@@ -148,4 +148,4 @@ source (D4), and the wording of any narrowed applicability warning (P1, P2).
 - **Checker (Haiku):** re-derives hand-calculation numbers independently and checks that numbers quoted
   in docs match generated output.
 - Gates are never loosened. If one fails, work stops and the numbers are reported.
-- State lives in `PROGRESS.md` ("Resume here") and this file, not in chat.
+- State lives in `docs/dev/PROGRESS.md` ("Resume here") and this file, not in chat.

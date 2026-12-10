@@ -1,5 +1,8 @@
 # Overnight Review Log
 
+> Historical record. This file and `PROGRESS.md` moved from the repository root to `docs/dev/` on
+> 2026-12-10, and `_attic/` moved to `docs/dev/attic/`. Paths below are as they were when the log was written.
+
 Branch: `codex/codebase_review`
 Base: `origin/main` at `8de237a` (PR #28 merged)
 Date: 2026-06-18
