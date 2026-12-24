@@ -4,6 +4,16 @@ on:
   schedule:
     - cron: '0 6 * * *'  # 6 AM UTC daily
   workflow_dispatch:       # allow manual runs
+    inputs:
+      simulate_failure:
+        description: Fail on purpose, to check that the alert opens an issue
+        type: boolean
+        default: false
+
+# The alert step opens an issue; without issues: write it gets a 403 (issue #45).
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   physics-regression:
@@ -13,6 +23,10 @@ jobs:
       - uses: astral-sh/setup-uv@v4
       - name: Install
         run: uv sync --group dev
+
+      - name: Simulate a failure
+        if: inputs.simulate_failure
+        run: exit 1
 
       - name: Run hand-calc validation tests
         run: uv run pytest tests/test_physics_behavior.py -v --tb=short
@@ -46,7 +60,7 @@ jobs:
             await github.rest.issues.create({
               owner,
               repo,
-              title: `[Daily Regression] Physics tests failed ${new Date().toISOString().split('T')[0]}`,
+              title: `[Daily Regression] ${context.payload.inputs?.simulate_failure === 'true' ? 'Alert test, no real failure' : 'Physics tests failed'} ${new Date().toISOString().split('T')[0]}`,
               body: `The daily physics regression canary failed.\n\nRun: ${runUrl}\n\nCheck for breaking changes in pydantic, fastmcp, or physics constants.`,
               labels: ['regression', 'physics'],
             });
