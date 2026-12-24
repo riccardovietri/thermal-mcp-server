@@ -98,9 +98,23 @@ and the model does not infer whether they remain suitable at the caller's inlet,
 bulk, or outlet temperature. A result outside the nominal property point must be
 treated as a scenario with unquantified property error.
 
+Boiling points at 1 atm, used only for the boiling warning in Section E:
+- Water: 99.97 °C ([NIST Chemistry WebBook, SRD 69](https://webbook.nist.gov/cgi/fluid.cgi?ID=C7732185&Action=Page), saturation at
+  0.101325 MPa).
+- Ethylene glycol 50% (by volume): 107.2 °C, the 47.6 vol% row of the Dow DOWTHERM SR-1 technical data sheet (boiling point at
+  101 kPa). The next row, 52.7 vol%, is 108.3 °C; the lower value warns slightly early. Raoult's law with glycol taken as
+  non-volatile gives about 108 °C.
+
 ## E) Limitations and validity boundary
 - No manifold/header loss model, channel maldistribution, or branch-to-branch flow tolerance.
-- No boiling/two-phase behavior.
+- No boiling/two-phase behavior. A warning appears when the hottest coolant-side wall reaches the coolant's boiling point at 1 atm:
+  `T_wall,out = T_in + Q/(ṁ·cp) + Q·R_conv`, the outlet bulk temperature plus the convective difference (fully developed flow,
+  uniform heating; for `straight_fin` this is the channel floor). A stronger warning replaces it when the mean outlet temperature
+  itself reaches that point. No number changes. The limits of the check:
+  - Loop pressure is not an input. A pressurized loop boils at a higher temperature, so the warning is early there; a loop below
+    atmospheric pressure boils sooner than it says.
+  - Nucleate boiling normally needs some wall superheat, so reaching the boiling point marks where it becomes possible, not its onset.
+  - Hot spots and uneven channel flow are not modeled, so the absence of the warning does not show that boiling is avoided.
 - No transient thermal capacitance.
 - No explicit 2D/3D spreading resistance in the substrate, base, package, or die.
 - Constant properties (no temperature-dependent fluid properties).

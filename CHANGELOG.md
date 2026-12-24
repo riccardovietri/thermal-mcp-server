@@ -5,6 +5,11 @@ the package is below 1.0, a minor version can change numerical results.
 
 ## [Unreleased]
 
+### Added
+
+- A warning when the coolant would boil at 1 atm, either in the mean outlet flow or at the channel wall by the outlet. It reaches
+  every tool that evaluates an operating point. No numerical result changes.
+
 ### Fixed
 
 - Cross-field validation errors, such as `straight_fin` without `fin_thickness_m`, now reach MCP clients as structured

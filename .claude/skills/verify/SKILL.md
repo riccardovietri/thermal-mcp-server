@@ -32,7 +32,7 @@ the expected number by hand or from the cited source. A number copied from the m
 4. **Evidence level:** tests, hand calculation, agreement with another model, or measured hardware. This repository has no
    measured validation, so agreement with `thermal-design-loop` is "agrees with another model", never "validated".
 
-## Known gap
+## Known limits
 
-The model has no boiling limit. An impossible load (1 GW on one plate) returns millions of °C without a specific warning.
-Do not report it as new.
+Boiling is a warning, not a model: past the boiling point the numbers are still returned (1 GW gives millions of °C). The check
+assumes 1 atm because loop pressure is not an input. Do not report either as new.

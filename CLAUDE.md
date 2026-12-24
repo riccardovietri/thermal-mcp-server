@@ -50,7 +50,7 @@ Public Python API: `analyze()`, `analyze_rack()`, and `optimize_flow()` in `phys
 - No 2D spreading resistance
 - No temperature-dependent fluid properties
 - No flow maldistribution across channels or parallel branches
-- No boiling/two-phase
+- No boiling/two-phase (a warning appears at the 1 atm boiling point; see `docs/physics.md` Section E)
 
 These are documented in `docs/physics.md` sections E and G. Do not add hacks to
 simulate them — add them properly or leave them out.
@@ -105,6 +105,8 @@ This number appears in README and is checked in `test_hand_calc_validation_defau
 |-----------|-----------|-------------|-----------|----------|-------|
 | water     | 997       | 4180        | 0.60      | 0.00089  | 25°C nominal |
 | glycol50  | 1060      | 3400        | 0.40      | 0.00480  | Ethylene glycol 50% by vol, nominal 25°C |
+
+Boiling points at 1 atm, for the boiling warning only: water 99.97 °C, glycol50 107.2 °C (sources in `docs/physics.md` Section D).
 
 Adding a coolant requires updating `CoolantName` in `schemas.py` and the `COOLANTS`
 dict in `physics.py` with a cited source for property values.

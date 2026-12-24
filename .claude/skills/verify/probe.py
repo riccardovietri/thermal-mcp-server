@@ -71,6 +71,17 @@ async def main() -> None:
         impossible = await call("optimize_flow_rate", heat_load_w=5000.0, max_junction_temp_c=40.0)
         check("impossible target is reported as not met", impossible["met_target"] is False)
 
+        starved = {"heat_load_w": 700.0, "flow_rate_lpm": 0.1, "inlet_temp_c": 25.0}  # water leaves at 25 + 100.8 °C
+        for tool, args in {
+            "analyze_coldplate": starved,
+            "compare_coolants": starved,
+            "optimize_flow_rate": {"heat_load_w": 700.0, "max_junction_temp_c": 120.0, "flow_min_lpm": 0.05},
+            "analyze_rack": {**RACK, "total_flow_lpm": 0.1},
+            "generate_decision_report": {"heat_load_w": 700.0, "flow_rate_lpm": 0.1},
+        }.items():
+            check(f"{tool} warns that the coolant would boil", "boil" in str(await call(tool, **args)))
+        check("no boiling warning on the headline case", "boil" not in str(base))
+
         for label, bad in {
             "zero flow": {"flow_rate_lpm": 0.0},
             "negative heat": {"heat_load_w": -1.0},

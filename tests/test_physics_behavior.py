@@ -1056,3 +1056,63 @@ def test_straight_fin_rack_and_sensitivity_pass_geometry_through():
     assert any(_FIN_WARNING in warning for warning in rack.warnings)
     sens = compute_sensitivity(AnalyzeColdplateInput(heat_load_w=1000.0, flow_rate_lpm=1.5, geometry=g))
     assert sens.dtj_dr_tim_c_per_kw == pytest.approx(1000.0, rel=1e-6)
+
+
+# Boiling limits at 1 atm: water 99.97 °C (NIST Chemistry WebBook, SRD 69); glycol50 107.2 °C (Dow DOWTHERM SR-1 data sheet,
+# 47.6 vol% row, the nearest one below 50 vol%).
+_WALL_BOILING = "channel wall at the coolant outlet"
+_BULK_BOILING = "coolant would boil"
+
+
+@pytest.mark.parametrize(
+    ("coolant", "heat_w", "wall_minus_inlet_c", "limit_c"),
+    [
+        # 0.2 LPM, default square channels, laminar: Nu = 3.61, wetted area = 40 · 4 mm · 80 mm = 0.0128 m².
+        # water: rise = 700 / (997 · 0.2/60000 · 4180) = 50.39 K; h = 3.61 · 0.60 / 0.001 = 2166; Q/(hA) = 25.25 K
+        ("water", 700.0, 75.64, 99.97),
+        # glycol50: rise = 600 / (1060 · 0.2/60000 · 3400) = 49.94 K; h = 3.61 · 0.40 / 0.001 = 1444; Q/(hA) = 32.46 K
+        ("glycol50", 600.0, 82.40, 107.2),
+    ],
+)
+def test_wall_boiling_warning_switches_at_the_hand_calculated_limit(coolant, heat_w, wall_minus_inlet_c, limit_c):
+    """The wall at the outlet is inlet + full coolant rise + Q·R_conv; the warning appears once it reaches the 1 atm boiling point."""
+    crossing = limit_c - wall_minus_inlet_c
+    for offset, expected in ((-0.3, False), (0.3, True)):
+        result = analyze(AnalyzeColdplateInput(heat_load_w=heat_w, flow_rate_lpm=0.2, inlet_temp_c=crossing + offset, coolant=coolant))
+        assert any(_WALL_BOILING in warning for warning in result.warnings) is expected
+        assert not any(_BULK_BOILING in warning for warning in result.warnings)
+
+
+def test_bulk_boiling_warning_replaces_the_wall_warning():
+    """700 W at 0.1 LPM heats water by 700 / (997 · 0.1/60000 · 4180) = 100.8 K, so it leaves above 100 °C from a 25 °C inlet."""
+    result = analyze(AnalyzeColdplateInput(heat_load_w=700.0, flow_rate_lpm=0.1, inlet_temp_c=25.0))
+    assert _BULK_BOILING in result.warnings[0]
+    assert not any(_WALL_BOILING in warning for warning in result.warnings)
+
+
+def test_boiling_warning_covers_a_plate_whose_junction_target_passes():
+    """At low flow the outlet wall can be hotter than Tj, which uses the mean coolant temperature: a passing Tj is no protection."""
+    result = analyze(AnalyzeColdplateInput(heat_load_w=700.0, flow_rate_lpm=0.15, inlet_temp_c=25.0, r_jc_k_per_w=0.001, r_tim_k_per_w=0.001))
+    assert result.junction_temp_c < 90.0  # 25 + 67.2/2 + 700 · (0.002 + 0.0005 + 0.0361) = 85.6
+    assert any(_WALL_BOILING in warning for warning in result.warnings)  # 25 + 67.2 + 25.2 = 117.4
+
+
+def test_straight_fin_path_warns_on_wall_boiling():
+    g = _screen_1d_geometry()
+    assert any(_WALL_BOILING in w for w in analyze(AnalyzeColdplateInput(heat_load_w=1000.0, flow_rate_lpm=0.25, inlet_temp_c=40.0, geometry=g)).warnings)
+    nominal = analyze(AnalyzeColdplateInput(heat_load_w=1000.0, flow_rate_lpm=1.5, inlet_temp_c=40.0, geometry=g))
+    assert not any("boil" in warning for warning in nominal.warnings)
+
+
+def test_series_rack_names_only_the_gpus_that_would_boil():
+    """Series, 3 × 700 W at 0.5 LPM: rise 20.16 K per plate, wall − bulk 25.25 K; outlet walls at 70.4, 90.6 and 110.7 °C."""
+    rack = analyze_rack(
+        AnalyzeRackInput(gpu_count=3, topology="series", heat_load_per_gpu_w=700.0, total_flow_lpm=0.5, cdu_supply_temp_c=25.0, coolant="water")
+    )
+    assert [w.split(":")[0] for w in rack.warnings if _WALL_BOILING in w] == ["GPU 2"]
+    assert not any(_BULK_BOILING in w for w in rack.warnings)
+
+
+def test_default_and_reference_cases_do_not_warn_on_boiling():
+    for heat_w, flow in ((700.0, 8.0), (1200.0, 8.0)):
+        assert not any("boil" in w for w in analyze(AnalyzeColdplateInput(heat_load_w=heat_w, flow_rate_lpm=flow)).warnings)

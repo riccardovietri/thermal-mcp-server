@@ -10,6 +10,10 @@ runs deterministic but means viscosity, heat capacity, conductivity, and
 pressure-drop estimates are not bounded by this repository when coolant
 temperature differs materially from that reference point.
 
+Boiling is not modeled. Results carry a warning when the estimated channel wall temperature at the coolant outlet, or the mean
+outlet temperature, reaches the coolant's boiling point at 1 atm (water 99.97 °C, glycol50 107.2 °C). Loop pressure is not an
+input. See `docs/physics.md` Sections D and E for the sources and limits.
+
 ## Cold Plate
 
 The default geometry is a simplified rectangular-channel cold plate. It is not
