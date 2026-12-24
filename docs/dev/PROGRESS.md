@@ -13,7 +13,9 @@ headline, and the Blackwell GPU is reported as marginal (`docs/decisions.md`, 20
 Pull request 59 merged 2026-12-04. Version 0.4.0 was released 2026-12-05 (pull request 61, tag
 `v0.4.0`, on PyPI). GitHub Pages serves `docs/` from `main`, so the case study is at
 https://riccardovietri.github.io/thermal-mcp-server/.
-Next: (1) decide whether to change the schema package defaults; (2) P5 or Milestone 2.
+2026-12-24: results warn when the coolant would boil at 1 atm, validation errors reach clients as structured content from every
+tool, and the daily regression can open its alert issue. All are under `[Unreleased]` or CI only; no numerical result changed.
+Next: the combined plan in `thermal-design-loop/docs/work-plan.md`. Still open here: whether to change the schema package defaults.
 
 ## Open questions for Riccardo
 - P3: cited source for glycol properties (when P3 resumes).

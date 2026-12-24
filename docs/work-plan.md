@@ -1,5 +1,10 @@
 # Work plan: model fidelity track
 
+> **Record, not the current plan.** Since 2026-12-24 the order of open work for this repository and `thermal-design-loop` is in one
+> file: [thermal-design-loop/docs/work-plan.md](https://github.com/riccardovietri/thermal-design-loop/blob/main/docs/work-plan.md).
+> P3 is piece 6 there, P5 is part of piece 1 (issue #11), and Milestone 2 is piece 11. This page keeps the scope, gates and owner
+> decisions for each piece.
+
 Status: **accepted 2026-11-15**. Riccardo accepted the recommendation for each of D1 to D7 in the
 "Owner decisions" table; the durable record is in `docs/decisions.md`. Briefs live in `docs/briefs/`.
 

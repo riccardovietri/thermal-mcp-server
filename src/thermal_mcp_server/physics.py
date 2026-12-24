@@ -28,12 +28,15 @@ class CoolantProperties:
     cp_j_kgk: float
     k_w_mk: float
     mu_pa_s: float
+    boiling_point_1atm_c: float  # used only for warnings
 
 
 COOLANTS: dict[CoolantName, CoolantProperties] = {
-    "water": CoolantProperties(997.0, 4180.0, 0.60, 0.00089),
-    # Ethylene glycol 50% by volume, nominal 25°C properties.
-    "glycol50": CoolantProperties(1060.0, 3400.0, 0.40, 0.00480),
+    # Boiling point: NIST Chemistry WebBook (SRD 69), saturation at 0.101325 MPa.
+    "water": CoolantProperties(997.0, 4180.0, 0.60, 0.00089, 99.97),
+    # Ethylene glycol 50% by volume, nominal 25°C properties. Boiling point: Dow DOWTHERM SR-1
+    # data sheet, 47.6 vol% row (the 52.7 vol% row is 108.3°C); see docs/physics.md Section D.
+    "glycol50": CoolantProperties(1060.0, 3400.0, 0.40, 0.00480, 107.2),
 }
 
 
@@ -149,6 +152,18 @@ def analyze(inp: AnalyzeColdplateInput) -> AnalyzeColdplateOutput:
     pump_power = dp * flow_m3s / 0.5
 
     warnings: list[str] = []
+    # Hottest coolant-side wall: at the outlet, where the bulk has taken up the full rise.
+    # Only the limit goes in the text, so analyze_rack can group the same warning across GPUs.
+    t_out = inp.inlet_temp_c + coolant_rise
+    t_wall_out = t_out + inp.heat_load_w * r_conv
+    boiling_note = (
+        f"boiling point at 1 atm ({props.boiling_point_1atm_c:g}°C); boiling is not modeled, so these results may not apply "
+        "(loop pressure is not an input; a pressurized loop boils at a higher temperature)"
+    )
+    if t_out >= props.boiling_point_1atm_c:
+        warnings.append(f"coolant would boil: its mean outlet temperature reaches the {boiling_note}")
+    elif t_wall_out >= props.boiling_point_1atm_c:
+        warnings.append(f"local boiling is possible: the channel wall at the coolant outlet reaches the {boiling_note}")
     if regime == "transitional":
         warnings.append("transitional-flow correlation is a numerical blend, not an experimentally validated transition model")
     if geom.channel_model == "straight_fin":
