@@ -10,6 +10,11 @@ that validate inputs and delegate to physics.py. These tests check:
 No new physics here — correctness is covered in test_physics_behavior.py.
 """
 
+import asyncio
+
+import pytest
+from fastmcp import Client
+
 from thermal_mcp_server import mcp_server
 
 # ---------------------------------------------------------------------------
@@ -417,3 +422,25 @@ def test_report_provenance_tracks_channel_model_and_fin_thickness():
             provenance = report["input_provenance"]
             assert provenance["geometry.channel_model"]["origin"] == model_origin, name
             assert provenance["geometry.fin_thickness_m"]["origin"] == thickness_origin, name
+
+
+@pytest.mark.parametrize(
+    ("tool", "args"),
+    [
+        ("analyze_coldplate", {"heat_load_w": 700.0, "flow_rate_lpm": 8.0}),
+        ("compare_coolants", {"heat_load_w": 700.0, "flow_rate_lpm": 8.0}),
+        ("optimize_flow_rate", {"heat_load_w": 700.0, "max_junction_temp_c": 85.0}),
+        ("analyze_rack", {"gpu_count": 2, "topology": "series", "heat_load_per_gpu_w": 700.0, "total_flow_lpm": 8.0}),
+        ("generate_decision_report", {"flow_rate_lpm": 8.0}),
+    ],
+)
+def test_cross_field_errors_reach_the_client_as_structured_content(tool, args):
+    """A model-validator error carries a ValueError object, which is not JSON: the client then got no structured content."""
+
+    async def call():
+        async with Client(mcp_server.mcp) as client:
+            return await client.call_tool(tool, {**args, "geometry": {"channel_model": "straight_fin"}})
+
+    result = asyncio.run(call())
+    assert result.structured_content is not None
+    assert "requires fin_thickness_m" in result.structured_content["error"][0]["msg"]

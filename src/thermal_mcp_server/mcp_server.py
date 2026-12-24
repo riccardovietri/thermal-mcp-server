@@ -28,6 +28,12 @@ def _geometry_from_dict(geometry: dict[str, Any] | None) -> Geometry:
     return Geometry(**(geometry or {}))
 
 
+def _error(exc: ValidationError) -> dict[str, Any]:
+    # exc.errors() can hold a ValueError object (cross-field checks), which is not JSON:
+    # FastMCP then drops the structured content. exc.json() turns it into text.
+    return {"error": json.loads(exc.json())}
+
+
 def analyze_coldplate_impl(
     heat_load_w: float,
     flow_rate_lpm: float,
@@ -51,7 +57,7 @@ def analyze_coldplate_impl(
             geometry=_geometry_from_dict(geometry),
         )
     except ValidationError as exc:
-        return {"error": exc.errors()}
+        return _error(exc)
     result = analyze(payload)
     if sensitivity:
         result = result.model_copy(update={"sensitivity": compute_sensitivity(payload)})
@@ -78,7 +84,7 @@ def compare_coolants_impl(
             geometry=_geometry_from_dict(geometry),
         )
     except ValidationError as exc:
-        return {"error": exc.errors()}
+        return _error(exc)
 
     base = payload.model_dump()
     comparisons: dict[str, dict] = {}
@@ -117,7 +123,7 @@ def optimize_flow_rate_impl(
             geometry=_geometry_from_dict(geometry),
         )
     except ValidationError as exc:
-        return {"error": exc.errors()}
+        return _error(exc)
 
     flow_lpm, result = optimize_flow(payload)
     return {
@@ -263,14 +269,14 @@ def analyze_rack_impl(
             geometry=_geometry_from_dict(geometry),
         )
     except ValidationError as exc:
-        return {"error": exc.errors()}
+        return _error(exc)
     try:
         return analyze_rack(payload).model_dump()
     except ValidationError as exc:
         # analyze_rack builds per-GPU AnalyzeColdplateInput objects internally;
         # series mode can push a downstream GPU's inlet_temp_c above the schema
         # limit (>80°C) even when the top-level AnalyzeRackInput is valid.
-        return {"error": exc.errors()}
+        return _error(exc)
 
 
 @mcp.tool(name="analyze_rack")
@@ -368,7 +374,7 @@ def generate_decision_report_impl(
         scenario = DecisionScenario.model_validate({key: value for key, value in supplied.items() if value is not None})
         return generate_decision_report(scenario).model_dump(mode="json")
     except ValidationError as exc:
-        return {"error": json.loads(exc.json())}
+        return _error(exc)
 
 
 @mcp.tool(name="generate_decision_report")
