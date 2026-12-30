@@ -8,8 +8,8 @@ How hot does a liquid-cooled chip get, and how much pressure does its cold plate
 that, callable from Python or by an AI assistant over MCP. Python does the arithmetic. No LLM predicts a temperature.
 
 It is the fast first pass. My companion study, the
-[thermal design loop](https://riccardovietri.github.io/thermal-design-loop/), asks how far cheap cooling models can be
-trusted, using nine cold plates that other people built and measured.
+[thermal design loop](https://riccardovietri.github.io/thermal-design-loop/), goes further on one 1 kW chip. It picks the
+fins, shows where the chip gets hot, and checks its models against nine cold plates that other people built and measured.
 
 ![Junction temperature with an estimated package, pressure drop on three plate cases, and the H100 plate and package resistances](docs/img/chip_reference_case.png)
 
