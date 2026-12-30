@@ -15,7 +15,7 @@ Pull request 59 merged 2026-12-04. Version 0.4.0 was released 2026-12-05 (pull r
 https://riccardovietri.github.io/thermal-mcp-server/.
 2026-12-24: results warn when the coolant would boil at 1 atm, validation errors reach clients as structured content from every
 tool, and the daily regression can open its alert issue. All are under `[Unreleased]` or CI only; no numerical result changed.
-Next: the combined plan in `thermal-design-loop/docs/work-plan.md`. Still open here: whether to change the schema package defaults.
+Next: the combined plan in `thermal-design-loop/docs/notes/work-plan.md`. Still open here: whether to change the schema package defaults.
 
 ## Open questions for Riccardo
 - P3: cited source for glycol properties (when P3 resumes).

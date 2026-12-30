@@ -119,7 +119,7 @@ footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rul
     <ul>
       <li><strong>A:</strong> default plate (40 channels, 1 × 1 × 80 mm) at 8 LPM.</li>
       <li><strong>B:</strong> default plate at 1.5 LPM per kW.</li>
-      <li><strong>C:</strong> straight-fin plate (76 channels, 0.39 mm wide, 3.75 mm tall, 60 mm long) at 1.5 LPM per kW.</li>
+      <li><strong>C:</strong> straight-fin plate (76 channels, 0.39 mm wide, 3.75 mm tall, 60 mm long) at 1.5 LPM per kW. The shape comes from the first study in my <a href="https://riccardovietri.github.io/thermal-design-loop/">thermal design loop</a>, which has since moved on to finer fins, so it is a reference shape and not a recommendation.</li>
     </ul>
   </div>
   <figure>
@@ -181,7 +181,7 @@ footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rul
       <li><strong>Against a CFD-checked reference.</strong> The straight-fin path reproduces the 1D screen from my companion thermal-design-loop study to 1e-6 relative on eight quantities for two coolants. That screen agrees with conjugate CFD to 1.0% on average for thermal resistance.</li>
       <li><strong>By hand calculation.</strong> Each physics change ships with a test that derives every intermediate value from the definitions, with the expected numbers written as literals.</li>
       <li><strong>Independently.</strong> Expected values were fixed in a written brief before implementation, then re-derived by a separate standalone script that does not import the package. All matched.</li>
-      <li><strong>In CI.</strong> 131 tests, lint, type checks and the notebook run on every pull request. Every figure and every number on this page comes from a script in the repo.</li>
+      <li><strong>In CI.</strong> The tests, lint, type checks and the notebook run on every pull request. Every figure and every number on this page comes from a script in the repo.</li>
     </ul>
   </div>
 </section>

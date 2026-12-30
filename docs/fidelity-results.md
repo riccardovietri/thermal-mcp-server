@@ -31,7 +31,7 @@ Water at 35 °C inlet, 1.5 LPM per kW of TDP, chip limits and TDP from
 - **B:** default plate at 1.5 LPM per kW of TDP, the reference flow.
 - **C:** reference straight-fin plate at the same 1.5 LPM/kW: 76 channels, 0.39 mm wide, 0.39 mm
   fins, 3.75 mm tall, 60 mm long, 2 mm copper base. These dimensions are the screened design from
-  the companion `thermal-design-loop` study.
+  the first `thermal-design-loop` study. That study has since moved on to finer fins, so this is a reference shape, not its current pick.
 
 Chip data: H100 700 W is from the NVIDIA H100 product page; its 83 °C limit is a conservative design
 value, not vendor-published for SXM (the H100 PCIe product brief gives 87 °C). The Blackwell GPU in

@@ -154,7 +154,7 @@ The original priority gaps are now merged:
 ## Current next steps
 
 - The order of work for this repository and `thermal-design-loop` is in
-  [that repository's `docs/work-plan.md`](https://github.com/riccardovietri/thermal-design-loop/blob/main/docs/work-plan.md).
+  [that repository's `docs/notes/work-plan.md`](https://github.com/riccardovietri/thermal-design-loop/blob/main/docs/notes/work-plan.md).
   Scope and gates for P3 and P5 stay in `docs/work-plan.md` here, briefs in `docs/briefs/`, state in `docs/dev/PROGRESS.md`.
   Milestone 2 (constrained hydraulic sizing) comes after the measured comparison.
 - Keep the governing equations and worked case discoverable in `docs/model_overview.md`.

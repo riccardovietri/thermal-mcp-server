@@ -40,8 +40,8 @@ Sources and access notes are listed in
 1.5 LPM per kW of TDP (owner decision, 2026-11-17), next to the historical
 8 LPM default. 1.5 LPM/kW is a scenario input representative of how loops are
 commonly sized, not a vendor specification. The straight-fin plate used there
-is the screened design from the companion `thermal-design-loop` study, not a
-vendor geometry. Results are in [`fidelity-results.md`](fidelity-results.md).
+is the screened design from the first `thermal-design-loop` study, not a
+vendor geometry. That study has since moved on to finer fins, so this is a reference shape, not its current pick. Results are in [`fidelity-results.md`](fidelity-results.md).
 
 ## How To Read The Examples
 
