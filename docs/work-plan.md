@@ -1,7 +1,7 @@
 # Work plan: model fidelity track
 
 > **Record, not the current plan.** Since 2026-12-24 the order of open work for this repository and `thermal-design-loop` is in one
-> file: [thermal-design-loop/docs/work-plan.md](https://github.com/riccardovietri/thermal-design-loop/blob/main/docs/work-plan.md).
+> file: [thermal-design-loop/docs/notes/work-plan.md](https://github.com/riccardovietri/thermal-design-loop/blob/main/docs/notes/work-plan.md).
 > P3 is piece 6 there, P5 is part of piece 1 (issue #11), and Milestone 2 is piece 11. This page keeps the scope, gates and owner
 > decisions for each piece.
 
@@ -109,7 +109,7 @@ the straight-fin design; results in `docs/fidelity-results.md` from the new
   full text, with every number tagged as text, figure or inferred. Acceptable error declared before the
   comparison is run.
 - **Gates:** residuals reported as found; if the comparison needs an assumed dimension, the result is
-  labelled indicative and the "no measured validation" notice stays.
+  labeled indicative and the "no measured validation" notice stays.
 - **Owner approval:** required (D6). This is the first step of thesis Milestone 3 and can wait until
   after Milestone 2 if preferred.
 

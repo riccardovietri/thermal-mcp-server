@@ -399,7 +399,9 @@ cover.
 
 - The equations are ported from `tools/screen_1d.py` in the sibling repository
   `thermal-design-loop` (commit `189f017`), whose 1D thermal resistance is
-  reported to agree with conjugate CFD to 1.0 % on average, for laminar designs.
+  reported to agree with conjugate CFD to 1.0 % on average for the 18 laminar
+  designs of its first study. On that repository's newer, finer fins the screen
+  reads fin conductance 17 % high.
   That CFD comparison lives in that repository and is not reproduced here.
 - `test_straight_fin_reproduces_screen_1d` reproduces `analyze_1d` at that commit
   for a 76-channel, 0.39 / 0.39 / 3.75 mm design at 1000 W and 1.5 LPM (water and
