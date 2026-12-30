@@ -1,7 +1,7 @@
 # Model fidelity results: reference case
 
 What the model fidelity track (`docs/work-plan.md`) changed, and what the public chips look like
-at a realistic flow per kW once it has. Every number below is printed by
+at a realistic flow per kW once it has. The reference-case results below are printed by
 `python examples/reference_case.py`; the figures are drawn by `python examples/make_figures.py`.
 These are screening estimates from a 1D model, not measured results.
 
@@ -30,8 +30,8 @@ Water at 35 °C inlet, 1.5 LPM per kW of TDP, chip limits and TDP from
 - **A:** default plate (40 channels, 1 × 1 × 80 mm), 8 LPM, the repo's historical default flow.
 - **B:** default plate at 1.5 LPM per kW of TDP, the reference flow.
 - **C:** reference straight-fin plate at the same 1.5 LPM/kW: 76 channels, 0.39 mm wide, 0.39 mm
-  fins, 3.75 mm tall, 60 mm long, 2 mm copper base. These dimensions are the screened design from
-  the first `thermal-design-loop` study. That study has since moved on to finer fins, so this is a reference shape, not its current pick.
+  fins, 3.75 mm tall, 60 mm long, 2 mm copper base. These dimensions are rounded from the screened
+  design of the first `thermal-design-loop` study. That study has since moved on to finer fins, so this is a reference shape, not its current pick.
 
 Chip data: H100 700 W is from the NVIDIA H100 product page; its 83 °C limit is a conservative design
 value, not vendor-published for SXM (the H100 PCIe product brief gives 87 °C). The Blackwell GPU in
@@ -52,7 +52,7 @@ ends of the band, as separate bars.
 
 ### Estimated package, configuration C
 
-No vendor publishes junction-to-case resistance for these parts. The reference case therefore
+I found no published junction-to-case resistance for these parts. The reference case therefore
 estimates the package from die area and published interface data
 ([package resistance review](research/package-resistance-review.md), sections 1, Q1, Q2 and 3), as
 a band rather than a point, for the two chips whose die area is known:
@@ -87,10 +87,10 @@ power, no hotspot factor.
   19.6 °C at the low end and 1.68 °C at the lidded high end.** This result is marginal: the high end
   clears the target by 1.7 °C, the die area is an order-of-magnitude footprint from a test-vehicle
   paper, and the 75 °C target could not be traced to a source.
-- **MI300X and Gaudi 3: no estimate.** Their die area is not published. The model gives no package
+- **MI300X and Gaudi 3: no estimate.** I could not find their die area. The model gives no package
   value for them, so this page makes no statement about whether they meet their limits.
 
-This estimate is low confidence on values: no vendor publishes junction-to-case resistance for these
+This estimate is low confidence on values: I found no published junction-to-case resistance for these
 parts, it is not known whether they are lidded or bare die, die and lid thickness are assumptions,
 the conduction is 1D over the die area with no hotspots (hotspots raise the effective `R_jc`),
 coolant properties are fixed at 25 °C, and neither plate has been compared with a measured plate.
@@ -172,7 +172,7 @@ H100 resistance stack with the engine default package (mK/W):
 - **Junction temperature moves less than pressure drop and required flow.** With the engine default
   package (60 mK/W) the package dominates the stack in A and C, and the coolant-side fixes do not
   touch it.
-- **Chip TDP and limit values are unchanged.** P4b relabelled the 1200 W row as the Blackwell GPU
+- **Chip TDP and limit values are unchanged.** P4b relabeled the 1200 W row as the Blackwell GPU
   (GB200 NVL72) and corrected the source strings; `examples/real_chip_benchmarks.py` keeps its 1 to
   100 LPM searches on the default plate.
 - **`src/` and the defaults are unchanged.** The engine default package (60 mK/W) is still the
@@ -188,9 +188,9 @@ H100 resistance stack with the engine default package (mK/W):
   result at 35 °C inlet uses 25 °C water properties and carries that warning.
 - **Package resistances.** The engine default `R_jc` 0.04 K/W and `R_tim` 0.02 K/W are an unsourced
   placeholder, the same for every chip, and not vendor values. The die-area band is an estimate, not
-  a measurement: no vendor publishes junction-to-case resistance for these parts, lidded or bare die
+  a measurement: I found no published junction-to-case resistance for these parts, lidded or bare die
   is not known, die and lid thickness are assumed, and hotspots are not included. MI300X and Gaudi 3 have no band because
-  their die area is not published.
+  I could not find their die area.
 - **Chip limits.** None of the junction limits is a vendor-published value for that SKU (review Q3).
 - **No measured plate.** Neither plate is compared with measured data here; the straight-fin
   equations are checked against the `thermal-design-loop` implementation and a hand calculation only.

@@ -9,7 +9,8 @@ that, callable from Python or by an AI assistant over MCP. Python does the arith
 
 It is the fast first pass. My companion study, the
 [thermal design loop](https://riccardovietri.github.io/thermal-design-loop/), goes further on one 1 kW chip. It picks the
-fins, shows where the chip gets hot, and checks its models against nine cold plates that other people built and measured.
+fins, maps how hot the plate gets under the chip, and checks its models against nine cold plates that other people built
+and measured.
 
 ![Junction temperature with an estimated package, pressure drop on three plate cases, and the H100 plate and package resistances](docs/img/chip_reference_case.png)
 
@@ -43,12 +44,12 @@ pressure drop for the three plate cases. Bottom: H100 plate and package resistan
 
 - **Operating point.** Water at 35 °C inlet, 1.5 LPM per kW of chip power.
 - **Plates.** Default plate (40 square channels, 1 mm) and a straight-fin plate (76 channels, 0.39 mm wide, 3.75 mm
-  tall) taken from the first study in my [thermal design loop](https://github.com/riccardovietri/thermal-design-loop).
+  tall), rounded from the first study in my [thermal design loop](https://github.com/riccardovietri/thermal-design-loop).
   That study has since moved on to finer fins, so read this plate as a reference shape, not a recommendation.
 - **H100, 700 W.** 52 to 72 °C on the straight-fin plate at 0.71 kPa, against an 83 °C design limit.
 - **Blackwell GPU, 1200 W.** 55 to 73 °C against a 75 °C design target. Marginal: 1.7 °C to spare at the high end.
-- **Main limitation.** The package resistance is my estimate from die area and published interface data. No vendor
-  publishes junction-to-case resistance for these parts. No hotspots, coolant properties fixed at 25 °C, and no
+- **Main limitation.** The package resistance is my estimate from die area and published interface data. I found no
+  published junction-to-case resistance for these parts. No hotspots, coolant properties fixed at 25 °C, and no
   comparison with a measured plate yet.
 
 To reproduce the numbers and the figure:
@@ -71,7 +72,7 @@ Once the plate is reasonable, the package decides the answer. The engine's defau
 sits 11 to 31 °C under its limit. The Blackwell GPU clears its target by 1.7 °C at the high end, with a die area I could
 only get from a test-vehicle paper and a 75 °C target I could not trace to a source, so I read it as marginal.
 
-MI300X and Gaudi 3 have no estimate because their die areas are not published.
+MI300X and Gaudi 3 have no estimate because I could not find their die areas.
 
 The sources and the reasoning are in the [package resistance review](docs/research/package-resistance-review.md), and
 the full tables are in the [results](docs/fidelity-results.md). There is also a [case study page](https://riccardovietri.github.io/thermal-mcp-server/).

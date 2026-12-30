@@ -28,10 +28,10 @@ Sources and access notes are listed in
 - `examples/reference_case.py` shows package resistance for H100 and the
   Blackwell GPU as a band estimated from die area (H100 814 mm², NVIDIA; Blackwell
   GPU 15.6 cm², an order-of-magnitude footprint from a published test-vehicle
-  paper, not a measured die area) and published interface data. No vendor
-  publishes junction-to-case resistance for these parts; the band is low
-  confidence on values. MI300X and Gaudi 3 have no estimate because their die
-  area is not published. The engine default package (`R_jc` 0.04 + `R_tim`
+  paper, not a measured die area) and published interface data. I found no
+  published junction-to-case resistance for these parts; the band is low
+  confidence on values. MI300X and Gaudi 3 have no estimate because I could
+  not find their die area. The engine default package (`R_jc` 0.04 + `R_tim`
   0.02 K/W = 60 mK/W) is an unsourced placeholder, not a value for any chip.
 
 ## Reference Flow
@@ -40,7 +40,7 @@ Sources and access notes are listed in
 1.5 LPM per kW of TDP (owner decision, 2026-11-17), next to the historical
 8 LPM default. 1.5 LPM/kW is a scenario input representative of how loops are
 commonly sized, not a vendor specification. The straight-fin plate used there
-is the screened design from the first `thermal-design-loop` study, not a
+is rounded from the screened design of the first `thermal-design-loop` study, not a
 vendor geometry. That study has since moved on to finer fins, so this is a reference shape, not its current pick. Results are in [`fidelity-results.md`](fidelity-results.md).
 
 ## How To Read The Examples

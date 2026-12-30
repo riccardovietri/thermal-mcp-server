@@ -113,13 +113,13 @@ footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rul
 <section>
   <h2>Reference case: five public chip cases at 1.5 LPM/kW</h2>
   <div class="col">
-    <p>Water at 35 °C inlet and 1.5 LPM per kW of TDP. The result depends on the package resistance (R_jc + R_tim) of each chip, and no vendor publishes junction-to-case resistance for these parts. What is published is die area and the area-specific resistance of interface materials, so I built the package bottom up: die conduction, then for a lidded part an indium TIM1 and a copper lid, then TIM2 to the cold plate. Each term has a low and a high end, and I show bare die and lidded because I could not establish which these parts are.</p>
-    <p>H100 uses its 8.14 cm² die. For the Blackwell GPU I use 15.6 cm², an order-of-magnitude footprint from a published test-vehicle paper, not a measured die area. MI300X and Gaudi 3 have no estimate because their die area is not published. I also corrected the chip labels: the 1200 W part is the Blackwell GPU in GB200 NVL72, which NVIDIA's Blackwell datasheet lists as configurable up to 1,200 W; its 75 °C and H100's 83 °C are design values, not vendor limits.</p>
+    <p>Water at 35 °C inlet and 1.5 LPM per kW of TDP. The result depends on the package resistance (R_jc + R_tim) of each chip, and I found no published junction-to-case resistance for these parts. What is published is die area and the area-specific resistance of interface materials, so I built the package bottom up: die conduction, then for a lidded part an indium TIM1 and a copper lid, then TIM2 to the cold plate. Each term has a low and a high end, and I show bare die and lidded because I could not establish which these parts are.</p>
+    <p>H100 uses its 8.14 cm² die. For the Blackwell GPU I use 15.6 cm², an order-of-magnitude footprint from a published test-vehicle paper, not a measured die area. MI300X and Gaudi 3 have no estimate because I could not find their die area. I also corrected the chip labels: the 1200 W part is the Blackwell GPU in GB200 NVL72, which NVIDIA's Blackwell datasheet lists as configurable up to 1,200 W; its 75 °C and H100's 83 °C are design values, not vendor limits.</p>
     <p>Three configurations per chip:</p>
     <ul>
       <li><strong>A:</strong> default plate (40 channels, 1 × 1 × 80 mm) at 8 LPM.</li>
       <li><strong>B:</strong> default plate at 1.5 LPM per kW.</li>
-      <li><strong>C:</strong> straight-fin plate (76 channels, 0.39 mm wide, 3.75 mm tall, 60 mm long) at 1.5 LPM per kW. The shape comes from the first study in my <a href="https://riccardovietri.github.io/thermal-design-loop/">thermal design loop</a>, which has since moved on to finer fins, so it is a reference shape and not a recommendation.</li>
+      <li><strong>C:</strong> straight-fin plate (76 channels, 0.39 mm wide, 3.75 mm tall, 60 mm long) at 1.5 LPM per kW. The shape is rounded from the first study in my <a href="https://riccardovietri.github.io/thermal-design-loop/">thermal design loop</a>, which has since moved on to finer fins, so it is a reference shape and not a recommendation.</li>
     </ul>
   </div>
   <figure>
@@ -141,8 +141,8 @@ footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rul
     <ul>
       <li><strong>H100 plausibly meets its limit on the straight-fin plate, on this estimate.</strong> It lands at 52.25 to 72.24 °C against the 83 °C design value, a margin of 10.8 to 30.8 °C, at 0.71 kPa.</li>
       <li><strong>The Blackwell GPU is marginal.</strong> It lands at 55.43 to 73.32 °C against the 75 °C design target: 19.6 °C of margin at the low end and 1.68 °C at the lidded high end. The high end clears the target by 1.7 °C, the die area is an order-of-magnitude footprint from a test-vehicle paper, and I could not trace the 75 °C target to a source.</li>
-      <li><strong>MI300X and Gaudi 3 have no estimate.</strong> Their die area is not published, so I make no statement about them.</li>
-      <li><strong>This is a low-confidence estimate, not a result.</strong> No vendor publishes junction-to-case resistance for these parts, I do not know whether they are lidded, die and lid thickness are my assumptions, the conduction is 1D over the die area, and hotspots are not included. Hotspots would push every row up. Coolant properties are fixed at 25 °C and neither plate has been measured.</li>
+      <li><strong>MI300X and Gaudi 3 have no estimate.</strong> I could not find their die area, so I make no statement about them.</li>
+      <li><strong>This is a low-confidence estimate, not a result.</strong> I found no published junction-to-case resistance for these parts, I do not know whether they are lidded, die and lid thickness are my assumptions, the conduction is 1D over the die area, and hotspots are not included. Hotspots would push every row up. Coolant properties are fixed at 25 °C and neither plate has been measured.</li>
     </ul>
     <p>The full band, sources and arithmetic are in the <a href="https://github.com/riccardovietri/thermal-mcp-server/blob/main/docs/research/package-resistance-review.md">package resistance review</a>.</p>
   </div>
@@ -178,10 +178,10 @@ footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rul
   <div class="col">
     <ul>
       <li><strong>Against the source table.</strong> Nu and f·Re reproduce four Shah &amp; London table points within 0.5%.</li>
-      <li><strong>Against a CFD-checked reference.</strong> The straight-fin path reproduces the 1D screen from my companion thermal-design-loop study to 1e-6 relative on eight quantities for two coolants. That screen agrees with conjugate CFD to 1.0% on average for thermal resistance.</li>
+      <li><strong>Against a CFD-checked reference.</strong> The straight-fin path reproduces the 1D screen from my companion thermal-design-loop study to 1e-6 relative on eight quantities for two coolants. On the 18 designs of that study's first version, the screen agrees with conjugate CFD to 1.0% on average for thermal resistance, 2.9% at worst. On its newer, finer fins the screen reads fin conductance 17% high, so use CFD for those.</li>
       <li><strong>By hand calculation.</strong> Each physics change ships with a test that derives every intermediate value from the definitions, with the expected numbers written as literals.</li>
       <li><strong>Independently.</strong> Expected values were fixed in a written brief before implementation, then re-derived by a separate standalone script that does not import the package. All matched.</li>
-      <li><strong>In CI.</strong> The tests, lint, type checks and the notebook run on every pull request. Every figure and every number on this page comes from a script in the repo.</li>
+      <li><strong>In CI.</strong> The tests, lint, type checks and the notebook run on every pull request. The figures and the reference-case results on this page come from scripts in the repo.</li>
     </ul>
   </div>
 </section>
@@ -197,7 +197,7 @@ footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rul
       <li><strong>The transition blend.</strong> A linear interpolation between Re 2300 and 4000, not a transition model.</li>
       <li><strong>Scope.</strong> Steady state, single phase, no manifold losses, no flow maldistribution, no spreading resistance.</li>
     </ul>
-    <p>The model reports these limits itself. Every result carries warnings and applicability notices that name which of them apply to that operating point.</p>
+    <p>The model reports these limits itself. Each plate analysis carries warnings for its operating point, and the decision report also lists its assumptions and blind spots.</p>
   </div>
 </section>
 

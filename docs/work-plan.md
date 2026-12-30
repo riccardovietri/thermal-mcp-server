@@ -109,7 +109,7 @@ the straight-fin design; results in `docs/fidelity-results.md` from the new
   full text, with every number tagged as text, figure or inferred. Acceptable error declared before the
   comparison is run.
 - **Gates:** residuals reported as found; if the comparison needs an assumed dimension, the result is
-  labelled indicative and the "no measured validation" notice stays.
+  labeled indicative and the "no measured validation" notice stays.
 - **Owner approval:** required (D6). This is the first step of thesis Milestone 3 and can wait until
   after Milestone 2 if preferred.
 
