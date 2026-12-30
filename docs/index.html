@@ -180,7 +180,7 @@ footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rul
       <li><strong>Against the source table.</strong> Nu and f·Re reproduce four Shah &amp; London table points within 0.5%.</li>
       <li><strong>Against a CFD-checked reference.</strong> The straight-fin path reproduces the 1D screen from my companion thermal-design-loop study to 1e-6 relative on eight quantities for two coolants. On the 18 designs of that study's first version, the screen agrees with conjugate CFD to 1.0% on average for thermal resistance, 2.9% at worst. On its newer, finer fins the screen reads fin conductance 17% high, so use CFD for those.</li>
       <li><strong>By hand calculation.</strong> Each physics change ships with a test that derives every intermediate value from the definitions, with the expected numbers written as literals.</li>
-      <li><strong>Independently.</strong> Expected values were fixed in a written brief before implementation, then re-derived by a separate standalone script that does not import the package. All matched.</li>
+      <li><strong>Independently.</strong> Expected values were fixed in a written brief before implementation, then re-derived from the equations alone by a <a href="https://github.com/riccardovietri/thermal-mcp-server/blob/main/examples/independent_check.py">separate script</a> that does not import the package. All matched.</li>
       <li><strong>In CI.</strong> The tests, lint, type checks and the notebook run on every pull request. The figures and the reference-case results on this page come from scripts in the repo.</li>
     </ul>
   </div>

@@ -24,6 +24,7 @@ jobs:
         run: |
           uv run python examples/quickstart.py
           uv run python examples/rack_sizing_example.py
+          uv run python -I examples/independent_check.py
       - name: Build
         run: uv build
 
